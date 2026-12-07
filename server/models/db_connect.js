@@ -21,7 +21,4 @@ function query(sql, params) {
     });
 }
 
-module.exports = {
-    con,
-    query
-};
+module.exports = { con, query };
