@@ -1,3 +1,5 @@
+import { fetchData, setCurrentUser } from "./main.js";
+
 // Register form handling 
 let registerForm = document.getElementById("register-form");
 
@@ -16,7 +18,16 @@ function register(e) {
         email: email,
         password: password
     };
-    console.log(user);
+    
+    fetchData("/user/register", user, "POST")
+        .then (data => {
+            setCurrentUser(data);
+            window.location.href = "game.html";
+        })
+        .catch (error => {
+            const errorSection = document.querySelector("#register-form .error");
+            errorSection.innerText = error.message;
+        })
 }
 
 // Login form handling
@@ -36,5 +47,14 @@ function login(e) {
         username: username,
         password: password
     };
-    console.log(user); 
+    
+    fetchData("/user/login", user, "POST")
+        .then(data => {
+            setCurrentUser(data);
+            window.location.href = "game.html";
+        })
+        .catch(error => {
+            const errorSection = document.querySelector("#login-form .error");
+            errorSection.textContent = error.message;
+        });
 }

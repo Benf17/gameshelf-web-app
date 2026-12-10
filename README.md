@@ -46,11 +46,11 @@ but I would like to enhance it further by adding different features over time.
 
 The `ERD` bewlow illustrates the entities, their attributes, and their relationship between them.
 
-![ERD of gameshelf](/Images/GameShelf-Chart.jpeg)
+![ERD of gameshelf](/public/Images/GameShelf-Chart.jpeg)
 
 The database relations below illustrates how the `user_game` and `wishlist` tables are related to the
 `user` and `game` tables.
-![Relations for gameshelg](/Images/Relations-for-gameshelf.jpeg)
+![Relations for gameshelg](/public/Images/Relations-for-gameshelf.jpeg)
 
 ## Database Implementation
 The GameShelf database was implemented using MySQL. It contains four tables, `user`, `game`, `user_game`, and `wishlist`.
@@ -62,4 +62,109 @@ The database statements are avaliable in [schema.sql](schema.sql).
 
 Below there is an output for `SHOW TABLES` confirming all four tables were succesfully created.
 
-![output of SHOW TABLES](Images/show_tables.png)
+![output of SHOW TABLES](/public/Images/show_tables.png)
+
+ ## How to run program Locally
+
+### 1. Download the project
+Download or clone this repository and open the project folder in VS Code.
+
+### 2. Install the required tools
+You will need:
+
+- A recent version of Node.js with npm.
+- MySQL Server.
+- VS Code with the Live Server extension.
+- A Twitch account for the IGDB integration.
+- Postman, optionally, to test the backend routes.
+
+### 3. Install the project dependencies
+Open the terminal in the project root, where `package.json` is located, and run:
+
+```bash
+npm install
+```
+
+This installs the project's dependencies. MySQL Server must be installed separately.
+
+### 4. Set up the database
+Open MySQL and use the statements in `schema.sql` to create the `gameshelf` database and its four tables:
+
+- `user`
+- `game`
+- `user_game`
+- `wishlist`
+
+Run the statements in the order they appear in the file. All four tables should exist before running the application, even though the wishlist functionality is not complete yet.
+
+### 5. Obtain the IGDB credentials
+Create a Twitch account and register an application in the Twitch Developer Console. Select the Confidential client type, then obtain the application's Client ID and generate a Client Secret.
+
+The backend uses these credentials to request an access token and search for games through IGDB.
+
+### 6. Configure the environment variables
+Create a file named `.env` in the project root, at the same level as `index.js`.
+
+Add the following and replace the placeholder values with your own credentials:
+
+```env
+PORT=3000
+
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=your_mysql_password
+DB_NAME=gameshelf
+
+IGDB_CLIENT_ID=your_client_id
+IGDB_CLIENT_SECRET=your_client_secret
+```
+
+Use the MySQL username and password configured on your computer. Keep the port set to `3000`, since the frontend currently sends requests to that port.
+
+Do not upload your `.env` file to GitHub.
+
+### 7. Start the backend
+Make sure MySQL is running. Open a terminal in the project root and run:
+
+```bash
+npm run dev
+```
+
+The terminal should show a message indicating that the server started on port 3000. Keep this terminal running while using the application.
+
+### 8. Start the frontend
+In VS Code, right-click `public/login.html` and select **Open with Live Server**.
+
+The frontend runs through Live Server, while the backend runs through Node.js. Both need to be running for the application to work.
+
+### 9. Try the application
+Register an account. Afterward, the application opens the Add Game form.
+
+Type at least two characters in the game search field and select a game from the results. Enter your personal statistics and click **Add Game**.
+
+The form accepts:
+
+- Playtime as a whole number of zero or more.
+- Status as `Backlog`, `Playing`, `Completed`, or `Dropped`.
+- The platform you play on.
+- An optional rating from 1 to 5.
+- An optional comment of up to 255 characters.
+
+A success message confirms that the game was added to your library in the database. The current interface does not display the saved game as a new card yet.
+
+You can check the saved records in MySQL or use Postman to test the backend routes.
+
+## Current Limitations and Future Work
+Registration, login, game search, and adding games to a user's library work through the frontend. Reading, updating, and deleting library entries are implemented in the backend and have been tested with Postman.
+
+The library and game details pages still contain static examples. My next step is to display each user's saved games and connect the Update and Remove buttons to the backend. I also want to add a confirmation message before removing a game.
+
+Updates and removals apply to the user's library entry in `user_game`, rather than the shared record in `game`. This preserves the game information and other users' library entries.
+
+The wishlist database table and interface exist, but the wishlist functionality is not complete. I plan to connect it to the game search and allow users to add and remove games. Some navigation controls, including Cancel and Logout, also still need to be connected.
+
+Currently, user information is stored in localStorage after login or registration. The backend does not yet verify user sessions. I plan to implement proper authentication and authorization before making the application available for public use.
+
+Other improvements include stronger input validation, clearer error messages, and a layout that works better on smaller screens. I plan to continue developing GameShelf after the semester as a personal project.
+
+I also plan to add an account settings page where users can update their username, email, and password, or delete their account if they wish.

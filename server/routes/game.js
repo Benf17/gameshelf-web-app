@@ -19,7 +19,6 @@ router.post("/createGame", async (req, res) => {
         const game_id = await Game.createGame(req.body);
 
         res.status(201).json({ game_id: game_id });
-
     } catch (error){
         if(error.code ==="ER_DUP_ENTRY"){
             return res.status(409).json({ message: "Game already exists "});

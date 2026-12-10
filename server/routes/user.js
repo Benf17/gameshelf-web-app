@@ -31,4 +31,23 @@ router.post("/login", async (req, res) => {
     }
 });
 
+
+router.put("/updateUsername", async (req, res) => {
+    try {
+        const user = await User.updateUsername(req.body.user_id, req.body.username);
+        res.json(user);
+    } catch (error){
+        res.status(500).json({ message: error.message });
+    }
+});
+
+router.delete("/deleteAccount", async (req, res) => {
+    try {
+        const result = await User.deleteAccount(req.body.user_id);
+        res.json(result);
+    } catch (error){
+        res.status(500).json({ message: error.message });
+    }
+})
+
 module.exports = router;

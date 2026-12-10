@@ -19,8 +19,8 @@
     <div class="app-body">
         <nav class="nav-bar">
             <div class="nav-links">
-                <a href="/game.html" class="active"><i class="fa-solid fa-book-open"></i> Library</a> 
-                <a href="/wishlist.html"><i class="fa-regular fa-heart"></i> Wishlist</a>
+                <a href="./game.html" class="active"><i class="fa-solid fa-book-open"></i> Library</a> 
+                <a href="./wishlist.html"><i class="fa-regular fa-heart"></i> Wishlist</a>
             </div>
             <div class="logout"><a href=""><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a></div>
         </nav>
@@ -47,14 +47,17 @@
             </section>
 
             <!-- Add game form view -->
-            <div class="add-game-view" hidden>
+            <div class="add-game-view" >
                 <section class="add-game-card">
                     <div class="add-game-header">Add Game</div>
 
                     <form action="" class="add-game-form" id="add-to-library-game-form">
                         <div class="add-game-input">
                             <label for="search-game">Game: </label>
-                            <input type="search" id="search-game" name="search-game" placeholder="search game...">
+                            <div class="game-search-container">
+                                <input type="search" id="search-game" name="search-game" placeholder="search game...">
+                                <div id="game-search-results" hidden></div>
+                            </div>
                         </div>
                         <div class="add-game-input">
                             <label for="playtime">Playtime: </label>
@@ -76,6 +79,7 @@
                             <label for="comments">Comment: </label>
                             <input type="text" name="comment" id="comment">
                         </div>
+                        <p id="add-game-message" role="status"></p>
                         <div class="add-game-input-btns">
                             <button type="submit">Add Game</button>
                             <button type="button">Cancel</button>
@@ -85,7 +89,7 @@
             </div>
 
             <!-- Game details view -->
-            <section class="game-details" id="game-details-view">
+            <section class="game-details" id="game-details-view" hidden>
                 <div class="game-banner">
                     <a href="#Library" class="back-to-library"><i class="fa-solid fa-arrow-left"></i> Back to Library</a>
                 </div>
@@ -149,6 +153,6 @@
             </section>
         </main>
     </div>
-    <script src="scripts/game.js"></script>
+    <script type="module" src="scripts/game.js"></script>
 </body>
 </html>

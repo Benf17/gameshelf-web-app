@@ -21,16 +21,17 @@
             <form action="" class="auth-form" id="register-form">
                 <div class="input-card">
                     <label for="username">Username</label>
-                    <input type="text" name="user" id="username">
+                    <input type="text" name="user" id="username" required>
                 </div>
                 <div class="input-card">
                     <label for="email">Email</label>
-                    <input type="text" name="email" id="email">
+                    <input type="email" name="email" id="email" required>
                 </div>
                 <div class="input-card">
                     <label for="passwd">Password</label>
-                    <input type="password" name="password" id="passwd">
+                    <input type="password" name="password" id="passwd" required >
                 </div>
+                <p class = "error"></p>
                 <div class="auth-buttons">
                     <button type="submit">Register</button>
                     <button type="button">Cancel</button>
@@ -39,6 +40,6 @@
             </form>
         </div>
     </main>
-    <script src="scripts/user.js"></script>
+    <script type="module" src="scripts/user.js"></script>
 </body>
 </html>

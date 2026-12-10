@@ -36,7 +36,7 @@ async function register(user){
     return newUser;
 }
 
-//Read/Login function 
+// Read/Login function 
 async function login(user){
     const cuser = await userExists(user);
     if(!cuser) throw Error("Username or email does not exist");
@@ -47,6 +47,7 @@ async function login(user){
     return cuser;
 }
 
+// get all existing users
 async function getAllUsers() {
     const sql = "SELECT user_id, username FROM user";
     const users = await db.query(sql, []);
@@ -54,4 +55,41 @@ async function getAllUsers() {
     return users;
 }
 
-module.exports = { getAllUsers, login, register };
+// update username function
+async function updateUsername(user_id, username){
+    const sql = `UPDATE user SET username = ? WHERE user_id = ?`;
+
+    await db.query(sql, [username, user_id]);
+
+    const user = await db.query(`SELECT username FROM user WHERE user_id = ?`, [user_id]);
+    
+    return user[0];
+}
+
+// delete account function
+async function deleteAccount(user_id){
+    const connection = await db.con.promise().getConnection();
+    
+    try {
+        await connection.beginTransaction();
+
+        await connection.query(`DELETE FROM user_game WHERE user_id = ?`, [user_id]);
+        await connection.query(`DELETE FROM wishlist WHERE user_id = ?`, [user_id]);
+
+        const response = await connection.query(`DELETE FROM user WHERE user_id = ?`, [user_id]);
+        const result = response[0];
+
+        if (result.affectedRows === 0) throw new Error("User not found");
+
+        await connection.commit();
+
+        return { message: "Account deleted successfully"}
+    } catch (error){
+        await connection.rollback();
+        throw error;
+    } finally {
+        connection.release();
+    }
+}
+
+module.exports = { getAllUsers, login, register, updateUsername, deleteAccount };

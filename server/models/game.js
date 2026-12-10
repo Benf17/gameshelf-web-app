@@ -36,4 +36,14 @@ async function getGameById(game_id){
     return cgame[0];
 }
 
+async function deleteGameById(game_id){
+    const sql = `DELETE FROM game WHERE game_id = ?`;
+
+    const result = await db.query(sql, [game_id]);
+
+    if (result.affectedRows === 0) throw new Error("Game not found");
+
+    return { message: "Game deletede successfully" };
+}
+
 module.exports = { getGameByApiId, createGame, getGameById };

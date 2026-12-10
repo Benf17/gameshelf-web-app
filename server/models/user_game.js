@@ -61,4 +61,50 @@ async function addGameToLibrary(user_id, gameData){
    return getUserGame(user_id, game_id);
 }
 
-module.exports = { getUserGame, addGameToLibrary }
+// delete game from user library
+async function deleteUserGame(user_id, game_id){
+    const sql = `DELETE FROM user_game WHERE user_id = ? AND game_id = ?`;
+
+    const result = await db.query(sql, [user_id, game_id]);
+
+    if(result.affectedRows === 0){
+        const error = new Error("Game not found in user library");
+        error.status = 404;
+        throw error;
+    }
+    
+    return { message: "Game deleted successfully from your library" };
+}
+
+// update a game's stats from user's library
+async function updateGameStats(user_id, game_id, updatedStats){
+    const sql = `UPDATE user_game SET
+        playtime = ?,
+        status = ?,
+        rating = ?,
+        comment = ?,
+        platform = ?
+        WHERE user_id = ? AND game_id = ?
+    `
+    await db.query(sql, [
+        updatedStats.playtime,
+        updatedStats.status,
+        updatedStats.rating,
+        updatedStats.comment,
+        updatedStats.platform,
+        user_id,
+        game_id
+    ])
+
+    const gameStats = await getUserGame(user_id, game_id);
+
+    if (!gameStats) {
+        const error = new Error("Game no longer in your library")
+        error.status = 404;
+        throw error;
+    } 
+
+    return gameStats;
+}
+    
+module.exports = { getUserGame, addGameToLibrary, deleteUserGame, updateGameStats }
